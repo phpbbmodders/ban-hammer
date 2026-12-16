@@ -16,6 +16,16 @@ Ban a user straight from their profile, with options to clean up their content a
 - Optionally ban a user automatically when a warning brings them to a set number of warnings, for a set length, and optionally move them into the chosen group too. Off by default.
 - An optional **Ban list** page and header link listing users banned by username, with ban dates, the reason shown to the user, and their warnings. Off by default; turn it on in the ACP and give groups the *Can view the ban list* permission (the standard and full user roles have it).
 
+## Screenshots
+
+<a href="docs/images/screenshots/banhammer-profile-form.png"><img src="docs/images/screenshots/banhammer-profile-form.png" alt="Ban Hammer form on a member's profile" width="640" height="218"></a>
+
+<a href="docs/images/screenshots/banhammer-banlist.png"><img src="docs/images/screenshots/banhammer-banlist.png" alt="Ban list page" width="640" height="450"></a>
+
+<a href="docs/images/screenshots/banhammer-autoban-settings.png"><img src="docs/images/screenshots/banhammer-autoban-settings.png" alt="Automatic ban settings" width="640" height="151"></a>
+
+More, with captions: [all screenshots](docs/images/screenshots/README.md).
+
 ## Requirements
 
 - phpBB 3.3.19 or later, including phpBB 4.0 (tested on its 4.0.0-a3 development version)
