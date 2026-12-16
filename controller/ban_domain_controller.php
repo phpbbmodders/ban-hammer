@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 * link (see event\banhammer_listener::add_mcp_queue_banhammer_link), never
 * from the notification email itself: phpBB's messenger has no supported
 * way for an extension to add a placeholder to a core .txt email template,
-* see docs/events/phpbb-rfc-extension-email-template-override.txt.
+* see docs/events/completed/phpbb-rfc-extension-email-template-override.txt.
 */
 class ban_domain_controller
 {
