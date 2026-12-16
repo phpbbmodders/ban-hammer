@@ -130,11 +130,40 @@ class autoban_test extends \phpbb_functional_test_case
 	 */
 	protected function warn($user_id)
 	{
-		$crawler = self::request('GET', 'mcp.php?i=warn&mode=warn_user&u=' . (int) $user_id . '&sid=' . $this->sid);
+		$crawler = self::request('GET', 'mcp.php?i=warn&mode=warn_user&u=' . (int) $user_id . '&sid=' . $this->sid, array(), false);
+		$this->assert_mcp_warn_response_html();
 		$form = $crawler->filter('input[name="action[add_warning]"]')->form(array(
 			'warning'	=> 'autoban probe warning',
 		));
-		self::submit($form);
+		self::submit($form, array(), false);
+		$this->assert_mcp_warn_response_html();
+	}
+
+	/**
+	 * phpBB's usual page checks for an MCP warning page, except for one known
+	 * phpBB 4.0 core warning.
+	 *
+	 * On phpBB master, mcp_warn.php passes an undefined $avatar_img to
+	 * core.mcp_warn_user_modify_template_vars, so with debug on every warn-user
+	 * page starts with "compact(): Undefined variable $avatar_img". That is a
+	 * core bug, PHPBB-17752 (fix: https://github.com/phpbb/phpbb/pull/7101),
+	 * not this extension's. Only that one message is removed before checking;
+	 * any other debug output still fails the test. Remove this once the fix is
+	 * in phpBB master.
+	 *
+	 * @return void
+	 */
+	protected function assert_mcp_warn_response_html()
+	{
+		$content = preg_replace(
+			'#<b>\[phpBB Debug\] PHP Warning</b>: in file <b>\[ROOT\]/includes/mcp/mcp_warn\.php</b> on line <b>\d+</b>: <b>compact\(\): Undefined variable \$avatar_img</b><br />\s*#',
+			'',
+			self::get_content()
+		);
+
+		$this->assertStringNotContainsString('[phpBB Debug]', $content);
+		$this->assertStringStartsWith('<!DOCTYPE', strtoupper(substr(trim($content), 0, 10)), $content);
+		self::assert_response_status_code(200);
 	}
 
 	/**
