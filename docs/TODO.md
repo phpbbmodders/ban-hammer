@@ -6,7 +6,7 @@ Agreed 10/20/2026, built one pull request at a time. Every new feature is off by
 
 1. ~~**phpBB 4.0 support**~~ - done in #50.
 2. ~~**Ban list**~~ - done in #51; phpbbmodders/banlist is archived.
-3. **Automatic ban after X warnings** - in #52, on hold until phpBB merges [phpbb/phpbb#7101](https://github.com/phpbb/phpbb/pull/7101): phpBB master's MCP warn page shows a PHP warning that fails #52's 4.0 tests.
+3. ~~**Automatic ban after X warnings**~~ - done in #52. On phpBB 4.0 the MCP warn page still shows a phpBB PHP warning until [phpbb/phpbb#7101](https://github.com/phpbb/phpbb/pull/7101) is merged; see below.
 4. **Ban export/import** as CSV: email, username and IP bans with reason and end date. Import shows a preview first and skips bans the board already has. Full plan: [todo-ban-export-import.md](TODO/todo-ban-export-import.md).
 
 Kept separate: [phpbbmodders/groupwarn](https://github.com/phpbbmodders/groupwarn).
@@ -16,7 +16,7 @@ Kept separate: [phpbbmodders/groupwarn](https://github.com/phpbbmodders/groupwar
 Bugs in phpBB itself, found on the seed-forum test boards. Each needs a tracker ticket and a phpBB pull request; nothing to change in Ban Hammer.
 
 - **Unban log entries break the ACP log on phpBB 4.0**: `\phpbb\ban\manager::unban()` logged an array where `ban()` logs a string, giving `Array to string conversion` when the admin or moderator log is shown, and filed unban notes under the wrong user. Reported as [PHPBB-17753](https://tracker.phpbb.com/browse/PHPBB-17753), fix in [phpbb/phpbb#7102](https://github.com/phpbb/phpbb/pull/7102). Doesn't block anything in Ban Hammer.
-- **Undefined `$avatar_img` in three MCP template events on master**: reported as [PHPBB-17752](https://tracker.phpbb.com/browse/PHPBB-17752), fix in [phpbb/phpbb#7101](https://github.com/phpbb/phpbb/pull/7101). Blocks #52.
+- **Undefined `$avatar_img` in three MCP template events on master**: reported as [PHPBB-17752](https://tracker.phpbb.com/browse/PHPBB-17752), fix in [phpbb/phpbb#7101](https://github.com/phpbb/phpbb/pull/7101). Until it is merged, the warning shows on phpBB 4.0's MCP warn and user notes pages, with or without Ban Hammer; warnings and the automatic ban from #52 still go through.
 
 ## Validation Considerations
 
